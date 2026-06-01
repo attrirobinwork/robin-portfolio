@@ -25,7 +25,6 @@ const Landing = () => {
         <SkillsTools/>
         <Achievements/>
         <Contact/>
-        <Footer/>
     </div>
   )
 }
