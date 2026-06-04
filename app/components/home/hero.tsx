@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowRight, Download } from "lucide-react";
+import Assistant from "../ai/Assistant";
 
 export default function Hero() {
   return (
@@ -53,6 +54,8 @@ export default function Hero() {
                 View Projects
                 <ArrowRight size={18} />
               </button>
+
+              <Assistant />
 
               <button className="px-6 py-4 rounded-2xl border border-white/10 text-white flex items-center gap-2">
                 Resume

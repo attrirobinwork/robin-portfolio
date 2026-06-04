@@ -7,15 +7,21 @@ import { motion } from "framer-motion";
 
 const projects = [
   {
-    title: "Enterprise ERP",
+    title: "Olelo Intelligence ",
     category: "ERP Platform",
-    image: "/portfolio/erp.webp",
+    image: "/images/thumbnails/olelo.png",
+    slug: "erp",
+  },
+  {
+    title: "ReelReview",
+    category: "ERP Platform",
+    image: "/images/thumbnails/reelreview.png",
     slug: "erp",
   },
   {
     title: "Workify HRMS",
     category: "Human Resource Management",
-    image: "/portfolio/workify.webp",
+    image: "/images/thumbnails/workify.png",
     slug: "workify",
   },
   {
@@ -89,7 +95,7 @@ export default function PortfolioGrid() {
 
                   {/* Image */}
 
-                  <div className="relative aspect-[16/10] overflow-hidden">
+                  <div className="relative aspect-[16/9] overflow-hidden">
                     <Image
                       src={project.image}
                       alt={project.title}
