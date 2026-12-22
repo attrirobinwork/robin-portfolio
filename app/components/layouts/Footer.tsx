@@ -1,97 +1,24 @@
-"use client";
-
 import Link from "next/link";
-import {
-  Mail,
-  ArrowUpRight,
-} from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import { profile } from "@/app/src/data/profile";
+import Logo from "./Logo";
+
+const link = "inline-flex items-center gap-1 py-1 text-white hover:text-[#ff8a4d]";
 
 export default function Footer() {
   return (
-    <footer className="bg-[#0A0A0A] border-t border-white/10">
-
-      <div className="max-w-7xl mx-auto px-6 lg:px-10 py-20">
-
-        {/* Top */}
-
-        <div className="flex flex-col lg:flex-row justify-between gap-12">
-
-          {/* Left */}
-
-          <div>
-
-            <h2 className="text-4xl font-bold text-white">
-              Robin Sharma
-            </h2>
-
-            <p className="mt-4 text-gray-400 text-lg max-w-md">
-              Senior Product Designer &
-              Frontend Developer
-            </p>
-
-            <p className="mt-6 text-gray-500">
-              ERP • SaaS • HRMS • Healthcare • Logistics
-            </p>
-
-          </div>
-
-          {/* Right */}
-
-          <div>
-
-            <p className="text-gray-500 uppercase tracking-wider text-sm mb-5">
-              Connect
-            </p>
-
-            <div className="space-y-4">
-
-              <Link
-                href="https://www.linkedin.com/in/robinsharmattri/"
-                target="_blank"
-                className="flex items-center gap-3 text-white hover:text-blue-400 transition-all"
-              >
-           
-                LinkedIn
-                <ArrowUpRight size={14} />
-              </Link>
-
-              <Link
-                href="https://github.com/attrirobinwork"
-                target="_blank"
-                className="flex items-center gap-3 text-white hover:text-blue-400 transition-all"
-              >
-     
-                GitHub
-                <ArrowUpRight size={14} />
-              </Link>
-
-          
-
-            </div>
-
-          </div>
-
-        </div>
-
-        {/* Divider */}
-
-        <div className="h-px bg-white/10 my-12" />
-
-        {/* Bottom */}
-
-        <div className="flex flex-col md:flex-row justify-between gap-4">
-
-          <p className="text-gray-500">
-            © {new Date().getFullYear()} Robin Sharma.
-            All rights reserved.
-          </p>
-
-          <p className="text-gray-500">
-            Built with Next.js, Tailwind CSS & Framer Motion
-          </p>
-
-        </div>
-
+    <footer className="bg-[#0a0a0a] px-5 pb-24 pt-14 lg:px-[3vw] lg:pb-14">
+      <div className="flex flex-col gap-10 lg:flex-row lg:items-center lg:justify-between">
+        <Link href="/"><Logo /></Link>
+        <nav aria-label="Footer" className="flex flex-wrap gap-x-8 gap-y-2">
+          <Link href="/work" className={link}>Work</Link>
+          <Link href="/experience" className={link}>Experience</Link>
+          <Link href="/about" className={link}>About</Link>
+          <Link href="/contact" className={link}>Contact</Link>
+          <a href={profile.linkedin} target="_blank" rel="noreferrer" className={link}>LinkedIn <ArrowUpRight size={16} aria-hidden /></a>
+          <a href={profile.github} target="_blank" rel="noreferrer" className={link}>GitHub <ArrowUpRight size={16} aria-hidden /></a>
+        </nav>
+        <p className="text-gray-400 lg:pr-40">© {new Date().getFullYear()} {profile.name}</p>
       </div>
     </footer>
   );

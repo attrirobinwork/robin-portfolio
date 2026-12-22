@@ -1,32 +1,23 @@
-import React from 'react'
-import Hero from './hero'
-import Industries from './Industries'
-import FeaturedERP from './PortfolioGrid'
-import ProjectsShowcase from './ProjectsShowcase'
-import DesignProcess from './DesignProcess'
-import ExperienceTimeline from './ExperienceTimeline'
-import AboutMe from './AboutMe'
-import SkillsTools from './SkillsTools'
-import Achievements from './Achievements'
-import Contact from './Contact'
-import Footer from '../layouts/Footer'
-import PortfolioGrid from './PortfolioGrid'
+import Career from "../landing/Career";
+import Finale from "../landing/Finale";
+import Hero from "../landing/Hero";
+import Process from "../landing/Process";
+import ProjectStack from "../landing/ProjectStack";
+import Services from "../landing/Services";
+import Statement from "../landing/Statement";
+import WorkMarquee from "../landing/WorkMarquee";
 
-const Landing = () => {
+export default function Landing() {
   return (
-    <div>
-        <Hero/>
-        <Industries/>
-        <PortfolioGrid/>
-        <ProjectsShowcase/>
-        <DesignProcess/>
-        <ExperienceTimeline/>
-        <AboutMe/>
-        <SkillsTools/>
-        <Achievements/>
-        <Contact/>
-    </div>
-  )
+    <>
+      <Hero />
+      <WorkMarquee />
+      <Statement />
+      <ProjectStack />
+      <Services />
+      <Process />
+      <Career />
+      <Finale />
+    </>
+  );
 }
-
-export default Landing

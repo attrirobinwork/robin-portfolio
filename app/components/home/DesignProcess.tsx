@@ -1,85 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-
-const process = [
-  {
-    title: "Research",
-    items: [
-      {
-        label: "Business",
-        points: [
-          "Stakeholder Interviews",
-          "Requirement Analysis",
-          "Competitive Benchmarking",
-        ],
-      },
-      {
-        label: "User",
-        points: [
-          "User Interviews",
-          "User Personas",
-          "Journey Mapping",
-        ],
-      },
-    ],
-  },
-  {
-    title: "Strategy",
-    items: [
-      {
-        label: "Planning",
-        points: [
-          "Workflow Mapping",
-          "Information Architecture",
-          "Feature Prioritization",
-        ],
-      },
-    ],
-  },
-  {
-    title: "Design",
-    items: [
-      {
-        label: "Execution",
-        points: [
-          "Wireframing",
-          "UI Design",
-          "Design Systems",
-          "Interactive Prototypes",
-        ],
-      },
-    ],
-  },
-  {
-    title: "Validate",
-    items: [
-      {
-        label: "Testing",
-        points: [
-          "Usability Testing",
-          "Feedback Sessions",
-          "Iteration",
-          "Optimization",
-        ],
-      },
-    ],
-  },
-  {
-    title: "Deliver",
-    items: [
-      {
-        label: "Launch",
-        points: [
-          "Developer Handoff",
-          "Documentation",
-          "QA Support",
-          "Product Launch",
-        ],
-      },
-    ],
-  },
-];
+import { designProcess } from "@/app/src/data/process";
 
 export default function DesignProcess() {
   return (
@@ -116,7 +38,7 @@ export default function DesignProcess() {
 
           <div className="grid xl:grid-cols-5 gap-12">
 
-            {process.map((step, index) => (
+            {designProcess.map((step, index) => (
               <motion.div
                 key={step.title}
                 initial={{

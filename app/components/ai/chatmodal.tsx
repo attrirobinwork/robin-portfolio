@@ -64,8 +64,9 @@ export default function ChatModal({ isOpen, onClose }: Props) {
           message: userMessage,
         }),
       });
-      setLoading(false);
+      if (!response.ok) throw new Error(`Chat failed: ${response.status}`);
       const data = await response.json();
+      setLoading(false);
 
       setMessages((prev) => [
         ...prev,
@@ -77,6 +78,13 @@ export default function ChatModal({ isOpen, onClose }: Props) {
     } catch (error) {
       setLoading(false);
       console.error(error);
+      setMessages((prev) => [
+        ...prev,
+        {
+          role: "assistant",
+          content: "I can't answer right now. Please email me at attrirobinwork@gmail.com.",
+        },
+      ]);
     }
   };
 
@@ -102,8 +110,8 @@ export default function ChatModal({ isOpen, onClose }: Props) {
           absolute
           right-6
           bottom-24
-          w-[400px]
-          h-[600px]
+          w-[min(400px,calc(100vw-3rem))]
+          h-[min(600px,calc(100dvh-8rem))]
           bg-[#111111]
           border
           border-white/10
@@ -128,7 +136,7 @@ export default function ChatModal({ isOpen, onClose }: Props) {
             <p className="text-sm text-gray-500">Learn about my work</p>
           </div>
 
-          <button onClick={onClose}>
+          <button onClick={onClose} aria-label="Close chat">
             <X className="text-white" />
           </button>
         </div>
@@ -138,7 +146,7 @@ export default function ChatModal({ isOpen, onClose }: Props) {
         <div className="flex flex-col h-[calc(100%-80px)]">
           {/* Messages */}
 
-          <div className="flex-1 overflow-y-auto p-5 space-y-4">
+          <div data-lenis-prevent className="flex-1 overflow-y-auto p-5 space-y-4">
             {messages.map((msg, index) => (
               <div
                 key={index}
@@ -153,7 +161,7 @@ export default function ChatModal({ isOpen, onClose }: Props) {
           p-4
           ${
             msg.role === "user"
-              ? "bg-blue-500 text-white"
+              ? "bg-[#d63f06] text-white"
               : "bg-white/5 border border-white/10 text-gray-300"
           }
         `}
@@ -224,10 +232,11 @@ export default function ChatModal({ isOpen, onClose }: Props) {
               />
 
               <button
+                aria-label="Send"
                 onClick={handleSend}
                 className="
-          text-blue-400
-          hover:text-blue-300
+          text-[#ff8a4d]
+          hover:text-white
         "
               >
                 <Send size={18} />
